@@ -1,4 +1,47 @@
 // Faktor: habis dibagi, pohon faktor, FPB & KPK
+// Gaya tab ini disisipkan dari sini supaya tidak bergantung pada versi style.css.
+(()=>{
+const st=document.createElement('style');
+st.textContent=`
+/* ===== Tab Faktor ===== */
+nav button{font-size:.85rem}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.seg button{flex:1;font:inherit;font-weight:600;font-size:.9rem;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 6px;border-radius:10px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--hi);color:var(--hiInk)}
+#f1[hidden],#f2[hidden],#f3[hidden]{display:none}
+.h3{font-size:1.05rem;font-weight:800;margin:20px 0 8px}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:9px 10px;border-bottom:1px dashed var(--line)}
+.rules li b{min-width:3.6rem}
+.rules .tag{font-size:.8rem;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid var(--line)}
+.rules li.yes .tag{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.rules li.no{color:var(--mut)}
+.rules .why{flex-basis:100%;font-size:.9rem;color:var(--mut)}
+.tree{text-align:center;padding:6px 0}
+.tree svg{max-width:none}
+.tree line{stroke:var(--mut);stroke-width:2}
+.tree circle{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.tree .c circle{fill:var(--soft)}
+.tree .c:not(.k) circle{stroke-dasharray:4 3}
+.tree .p circle{fill:var(--hi);stroke:var(--ink)}
+.tree .s circle{stroke:var(--bad);stroke-width:4;stroke-dasharray:none}
+.tree text{fill:var(--ink);font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:inherit;pointer-events:none}
+.tree .p text{fill:var(--hiInk)}
+.tree g[tabindex]{cursor:pointer;outline:none}
+.tree g[tabindex]:focus-visible circle{stroke:var(--bad);stroke-width:4}
+.choices{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.choices .row{margin:6px 0 0}
+.two{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.two>div{flex:1 1 200px;min-width:0;text-align:center}
+.two .note{margin:0}
+table.pt{min-width:0;margin:8px 0}
+table.pt td.hl{background:var(--hi);color:var(--hiInk);font-weight:800}
+table.pt td.hl2{background:var(--soft);font-weight:800}
+table.pt td{cursor:default}
+table.pt small{font-weight:600;color:var(--mut)}
+`;
+document.head.appendChild(st);
+})();
 (()=>{
 const fmt=n=>n.toLocaleString('id-ID');
 const pw=(p,e)=>e>1?`${p}<sup>${e}</sup>`:`${p}`;
@@ -143,7 +186,7 @@ startTree(36);
 
 /* ---------- 3. FPB & KPK ---------- */
 function run3(){
-  const a=readN('#fa',2,9999),b=readN('#fb',2,9999),out=$('#fout');
+  const a=readN('#fa',2,9999),b=readN('#fy',2,9999),out=$('#fout');
   if(a===null||b===null){out.innerHTML='<p class="err">Isi kedua kotak dengan bilangan bulat 2 sampai 9.999.</p>';return}
   const A=fac(a),B=fac(b),ps=[...new Set([...A.keys(),...B.keys()])].sort((x,y)=>x-y);
   const g=gcd(a,b),l=a/g*b;
@@ -179,6 +222,6 @@ function run3(){
     (ma<=12&&mb<=12?`<p class="note">Kelipatan ${fmt(a)}: ${mult(a,ma)}</p><p class="note">Kelipatan ${fmt(b)}: ${mult(b,mb)}</p><p class="note">Kelipatan persekutuan terkecil adalah KPK = <b>${fmt(l)}</b>.</p>`:`<p class="note">Daftar kelipatan terlalu panjang untuk ditampilkan. Gunakan pohon faktor di atas.</p>`);
 }
 $('#fgo').onclick=run3;
-['#fa','#fb'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')run3()}));
+['#fa','#fy'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')run3()}));
 run3();
 })();
