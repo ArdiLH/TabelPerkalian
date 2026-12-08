@@ -56,49 +56,39 @@ ol.steps li.last{background:var(--hi);color:var(--hiInk);font-weight:600;border-
 .note{color:var(--mut);font-size:.9rem;margin:8px 0 0}
 @media (prefers-reduced-motion:no-preference){ol.steps li{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 
-/* ===== Tambahan: Hafalan dan Pecahan ===== */
-[hidden]{display:none!important}
-@media (max-width:520px){nav{gap:2px;padding:4px}nav button{font-size:.76rem;padding:9px 0}}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.card{font:inherit;text-align:center;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;gap:4px;justify-content:center}
-.card span{color:var(--mut);font-size:.9rem}
-.card b{font-size:1.15rem;overflow-wrap:anywhere}
-.cards.hide .card:not(.show){background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px)}
-.cards.hide .card:not(.show) b{visibility:hidden}
-.card.show{background:var(--hi);color:var(--hiInk)}
-.card.show span{color:var(--hiInk)}
-.q.hq{font-size:clamp(1.6rem,7vw,2.6rem)}
-.ans input#hin{width:190px}
-#pops{grid-template-columns:repeat(5,1fr)}
-.pf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:12px}
-.pf span#psym{font-size:1.8rem;font-weight:800}
-.fg{display:flex;align-items:center;gap:6px}
-.nd{display:flex;flex-direction:column;align-items:center}
-.nd hr{border:0;border-top:3px solid var(--ink);margin:5px 0;width:100%}
-.pf input{width:4.4rem;text-align:center;padding:7px 4px;font-size:1.25rem}
-.pf input#w1,.pf input#w2{width:3.6rem}
-.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
-.fr i{font-style:normal;padding:0 .25em}
-.fr i:first-child{border-bottom:2px solid currentColor}
-
-/* ===== Hafalan: daftar tabel (accordion) ===== */
-#t4{background:none;border:0;padding:0}
-.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-.acc[open]{border-color:var(--ink)}
-.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:.92rem}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:14px}
-.acc summary span{flex:1}
-.no,.pl{width:26px;height:26px;border-radius:50%;flex:none;font-style:normal}
-.no{background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:.78rem;font-weight:800}
-.pl{background:var(--soft);position:relative}
-.pl::before,.pl::after{content:"";position:absolute;left:50%;top:50%;background:var(--ink);transform:translate(-50%,-50%)}
-.pl::before{width:10px;height:2px}.pl::after{width:2px;height:10px}
-.acc[open] .pl::after{display:none}
-.accb{padding:4px 14px 16px}
-.ht{min-width:0}
-.ht th,.ht td{padding:8px 10px;text-align:left}
-.ht td:first-child{font-weight:800;background:var(--soft)}
-.ht td.show{background:var(--hi);color:var(--hiInk);font-weight:700}
-.ht.hide td.a:not(.show){color:transparent;background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px)}
-.ans .qi{width:190px}
+/* ===== Tab Faktor ===== */
+nav button{font-size:.85rem}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.seg button{flex:1;font:inherit;font-weight:600;font-size:.9rem;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 6px;border-radius:10px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--hi);color:var(--hiInk)}
+#f1[hidden],#f2[hidden],#f3[hidden]{display:none}
+.h3{font-size:1.05rem;font-weight:800;margin:20px 0 8px}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:9px 10px;border-bottom:1px dashed var(--line)}
+.rules li b{min-width:3.6rem}
+.rules .tag{font-size:.8rem;font-weight:800;padding:1px 8px;border-radius:999px;border:2px solid var(--line)}
+.rules li.yes .tag{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.rules li.no{color:var(--mut)}
+.rules .why{flex-basis:100%;font-size:.9rem;color:var(--mut)}
+.tree{text-align:center;padding:6px 0}
+.tree svg{max-width:none}
+.tree line{stroke:var(--mut);stroke-width:2}
+.tree circle{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.tree .c circle{fill:var(--soft)}
+.tree .c:not(.k) circle{stroke-dasharray:4 3}
+.tree .p circle{fill:var(--hi);stroke:var(--ink)}
+.tree .s circle{stroke:var(--bad);stroke-width:4;stroke-dasharray:none}
+.tree text{fill:var(--ink);font-weight:800;text-anchor:middle;dominant-baseline:central;font-family:inherit;pointer-events:none}
+.tree .p text{fill:var(--hiInk)}
+.tree g[tabindex]{cursor:pointer;outline:none}
+.tree g[tabindex]:focus-visible circle{stroke:var(--bad);stroke-width:4}
+.choices{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.choices .row{margin:6px 0 0}
+.two{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.two>div{flex:1 1 200px;min-width:0;text-align:center}
+.two .note{margin:0}
+table.pt{min-width:0;margin:8px 0}
+table.pt td.hl{background:var(--hi);color:var(--hiInk);font-weight:800}
+table.pt td.hl2{background:var(--soft);font-weight:800}
+table.pt td{cursor:default}
+table.pt small{font-weight:600;color:var(--mut)}
