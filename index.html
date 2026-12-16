@@ -11,12 +11,14 @@
 <body>
 <main>
 <h1>Belajar <mark>Hitung</mark></h1>
-<p class="sub">Hafalkan tabel perkalian, lalu pelajari cara menghitung langkah demi langkah.</p>
+<p class="sub">Hafalkan tabel perkalian dan materi wajib SKD, lalu pelajari cara menghitung langkah demi langkah.</p>
 <nav role="tablist">
 <button role="tab" aria-selected="true" data-t="t1">Tabel</button>
 <button role="tab" aria-selected="false" data-t="t2">Latihan</button>
 <button role="tab" aria-selected="false" data-t="t3">Hitung</button>
 <button role="tab" aria-selected="false" data-t="t4">Faktor</button>
+<button role="tab" aria-selected="false" data-t="t5">Hafalan</button>
+<button role="tab" aria-selected="false" data-t="t6">Pecahan</button>
 </nav>
 
 <section id="t1">
@@ -116,7 +118,60 @@
 <p class="note">Masukkan bilangan bulat 2 sampai 9.999.</p>
 </div>
 </section>
+
+<section id="t5" hidden>
+<div class="flt" id="hflt" role="group" aria-label="Pilih kelompok materi">
+<button data-l="semua" aria-pressed="true">Semua</button>
+<button data-l="wajib" aria-pressed="false">Wajib</button>
+<button data-l="penting" aria-pressed="false">Penting</button>
+</div>
+<p class="note" style="margin:0 0 12px"><b>Wajib</b>: paling sering dipakai di soal numerik SKD, hafalkan sampai otomatis. <b>Penting</b>: membantu mempercepat hitungan. Ketuk judul untuk membuka tabel.</p>
+<div id="hlist"></div>
+</section>
+
+<section id="t6" hidden>
+<p class="note" style="margin:0 0 10px">Ketik dua pecahan dan pilih operasi, langkahnya langsung muncul. Untuk pembagian ingat: bagi = kali kebalikan.</p>
+<div class="ops five" id="pops">
+<button data-o="+" aria-pressed="false">+<small>tambah</small></button>
+<button data-o="-" aria-pressed="false">−<small>kurang</small></button>
+<button data-o="*" aria-pressed="false">×<small>kali</small></button>
+<button data-o="/" aria-pressed="true">÷<small>bagi</small></button>
+<button data-o="s" aria-pressed="false">a/b<small>ringkas</small></button>
+</div>
+<div class="fin">
+<div class="fg"><input type="text" id="w1" inputmode="numeric" maxlength="3" placeholder="utuh" aria-label="Utuh pecahan 1"><span class="fbar"><input type="text" id="n1" inputmode="numeric" maxlength="4" value="3" aria-label="Pembilang pecahan 1"><hr><input type="text" id="d1" inputmode="numeric" maxlength="4" value="4" aria-label="Penyebut pecahan 1"></span></div>
+<span id="psym">÷</span>
+<div class="fg" id="g2"><input type="text" id="w2" inputmode="numeric" maxlength="3" placeholder="utuh" aria-label="Utuh pecahan 2"><span class="fbar"><input type="text" id="n2" inputmode="numeric" maxlength="4" value="2" aria-label="Pembilang pecahan 2"><hr><input type="text" id="d2" inputmode="numeric" maxlength="4" value="5" aria-label="Penyebut pecahan 2"></span></div>
+</div>
+<div class="row" style="justify-content:center"><button class="btn alt" id="prnd">Soal acak</button></div>
+<div id="pout"></div>
+<p class="note">Kotak "utuh" hanya diisi untuk bilangan campuran. Contoh 1½: utuh 1, atas 1, bawah 2.</p>
+</section>
+
+<div class="kotak kwrap" id="kotakKopi">
+<div class="kcup" data-cup></div>
+<div class="kisi">
+<b>Web ini gratis.</b>
+<span>Kalau terasa membantu, boleh traktir kopi ke <span class="k-nama"></span>, rekening <b class="k-rek"></b>.</span>
+<button class="btn alt salin" type="button">Salin nomor rekening</button>
+<span class="salinInfo" aria-live="polite"></span>
+</div>
+</div>
 </main>
+
+<button class="kofab" id="kofab" type="button" aria-label="Traktir kopi" data-cup></button>
+<div class="kmodal" id="kmodal" role="dialog" aria-modal="true" aria-labelledby="kjudul" hidden>
+<div class="kcard kwrap">
+<div class="kcup" data-cup></div>
+<h2 id="kjudul" class="kh">Traktir kopi</h2>
+<p>Web ini gratis. Kalau terasa membantu, boleh traktir kopi ke <span class="k-nama"></span>, rekening <b class="k-rek"></b>.</p>
+<div class="row">
+<button class="btn salin" type="button">Salin nomor rekening</button>
+<button class="btn alt" id="ktutup" type="button">Tutup</button>
+</div>
+<span class="salinInfo" aria-live="polite"></span>
+</div>
+</div>
 
 <script src="js/utils.js"></script>
 <script src="js/tabs.js"></script>
@@ -124,5 +179,9 @@
 <script src="js/quiz.js"></script>
 <script src="js/calc.js"></script>
 <script src="js/factor.js"></script>
+<script src="js/data.js"></script>
+<script src="js/hafalan.js"></script>
+<script src="js/pecahan.js"></script>
+<script src="js/kopi.js"></script>
 </body>
 </html>
