@@ -28,3 +28,8 @@ const DECKS=[
 {nama:'Tabel: rumus hitungan dan bangun',cols:['Hal','Rumus'],quiz:false,rows:[['Kecepatan','jarak ÷ waktu'],['Naik x%','harga × (100 + x) / 100'],['Diskon x%','harga × (100 − x) / 100'],['Rata-rata','jumlah data ÷ banyak data'],['KPK × FPB','= hasil kali dua bilangan'],['Un aritmetika','a + (n − 1) b'],['Sn aritmetika','n/2 × (2a + (n − 1) b)'],['Un geometri','a × rⁿ⁻¹'],['Luas segitiga','½ × alas × tinggi'],['Luas trapesium','½ × (a + b) × t'],['Luas belah ketupat','½ × d₁ × d₂'],['Luas lingkaran','π r²'],['Keliling lingkaran','2 π r'],['Volume balok','p × l × t'],['Volume tabung','π r² t'],['Volume kerucut','⅓ π r² t'],['Volume bola','4/3 π r³']]},
 {nama:'Tabel: angka Romawi',cols:['Romawi','Nilai'],q:r=>r[0],rows:[['I',1],['V',5],['X',10],['L',50],['C',100],['D',500],['M',1000],['IV',4],['IX',9],['XL',40],['XC',90],['CD',400],['CM',900]]}
 ];
+
+// Kelompok: wajib = paling sering dipakai di soal numerik SKD, penting = mempercepat hitungan.
+// Pindahkan sebuah tabel ke "wajib" dengan menambah potongan namanya di daftar ini.
+const WAJIB=['pecahan, desimal','kuadrat 11','pangkat tiga','deret pangkat','bilangan prima','pangkat 2 (2ⁿ)','akar kuadrat dan','operasi pecahan'];
+DECKS.forEach(d=>d.lv=WAJIB.some(k=>d.nama.includes(k))?'wajib':'penting');
