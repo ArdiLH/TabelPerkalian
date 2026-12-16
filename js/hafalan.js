@@ -3,7 +3,7 @@ const acc=$('#hlist'),QS=[];
 const norm=s=>String(s).toLowerCase().replace(/[\s%…≈]/g,'').replace(',','.');
 const el=(i,s)=>acc.children[i].querySelector(s);
 const ql=(d,r,j)=>d.q?d.q(d.rows[r],j):`${d.rows[r][0]} → ${d.cols[j]}`;
-acc.innerHTML=DECKS.map((d,i)=>`<details class="acc" data-i="${i}"><summary><i class="no">${i+1}</i><span>${d.nama}</span><i class="pl" aria-hidden="true"></i></summary><div class="accb">${d.tip?`<p class="note" style="margin:0 0 10px">${d.tip}</p>`:''}
+acc.innerHTML=DECKS.map((d,i)=>`<details class="acc" data-i="${i}" data-lv="${d.lv}"><summary><i class="no">${i+1}</i><span>${d.nama}</span><b class="lv ${d.lv}">${d.lv=='wajib'?'Wajib':'Penting'}</b><i class="pl" aria-hidden="true"></i></summary><div class="accb">${d.tip?`<p class="note" style="margin:0 0 10px">${d.tip}</p>`:''}
 <div class="tv"><div class="row"><button class="btn" data-a="hide">Tutup jawaban</button>${d.quiz===false?'':'<button class="btn alt" data-a="quiz">Mulai kuis</button>'}</div>
 <div class="tw"><table class="ht"><thead><tr>${d.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td class="a" tabindex="0">${c}</td>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
 <div class="qz" hidden><div class="row"><button class="btn alt" data-a="back">Kembali ke tabel</button></div><div class="q hq qq"></div>
@@ -48,4 +48,10 @@ acc.addEventListener('keydown',e=>{
   const det=e.target.closest('details');if(!det)return;
   if(e.target.classList.contains('qi')&&e.key==='Enter')qcheck(+det.dataset.i);
   else if(e.target.matches('td.a')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.classList.toggle('show')}
+});
+
+// Filter wajib / penting
+document.querySelectorAll('#hflt button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#hflt button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  [...acc.children].forEach(d=>d.hidden=b.dataset.l!=='semua'&&d.dataset.lv!==b.dataset.l);
 });
