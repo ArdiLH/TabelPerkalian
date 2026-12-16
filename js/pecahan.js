@@ -4,7 +4,7 @@ const fr=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
 const mx=F=>F.w?`${F.w} ${fr(F.n,F.d)}`:fr(F.n,F.d);
 const dc=x=>String(+x.toFixed(4)).replace('.',',');
 const PSYM={'+':'+','-':'−','*':'×','/':'÷'};
-let pop='+';
+let pop='/';
 
 function prun(){
   const out=$('#pout');
