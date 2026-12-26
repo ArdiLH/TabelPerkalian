@@ -1,66 +1,106 @@
 # Belajar Hitung
 
-Web sederhana untuk menghafal tabel perkalian 1–10 dan belajar hitung dasar (tambah, kurang, kali, bagi) langkah demi langkah. Dibuat dengan HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa build.
+Web belajar matematika: tabel perkalian, latihan, hitung bertahap, faktor, hafalan SKD, pecahan, serta materi dengan flashcard dan kuis, ditemani maskot Si Jenius. Dibuat dengan Vite + JavaScript.
 
-## Struktur folder
+Ketik perintah di terminal VS Code satu per satu, lalu tekan Enter.
 
-```
-belajar-hitung/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── utils.js    # fungsi bantu ($, rnd)
-│   ├── tabs.js     # pindah tab
-│   ├── table.js    # tabel perkalian
-│   ├── quiz.js     # latihan perkalian
-│   ├── calc.js     # hitung langkah demi langkah
-│   └── kopi.js     # traktir kopi (kotak, popup, salin nomor)
-├── .gitignore
-└── README.md
-```
+## 1. Buka di VS Code
+Ekstrak `belajar-hitung.zip`. Di VS Code pilih **File → Open Folder**, pilih folder `belajar` (yang berisi `package.json`). Buka terminal: **Terminal → New Terminal**.
 
-Urutan `<script>` di `index.html` penting: `utils.js` harus dimuat paling awal.
+## 2. Pasang Node.js
+Unduh versi **LTS** dari https://nodejs.org, pasang, lalu tutup dan buka lagi VS Code.
 
-## Menjalankan di komputer
+    node -v
+    npm -v
 
-Buka `index.html` di browser, atau di VS Code pasang ekstensi **Live Server**, lalu klik kanan `index.html` dan pilih **Open with Live Server**.
+Keduanya harus menampilkan angka versi. Jika PowerShell menolak `npm` ("running scripts is disabled"), ketik `npm.cmd` sebagai pengganti `npm`.
 
-## Publish ke GitHub Pages
+## 3. Pasang dependencies (di folder `belajar`)
 
-1. Buat repository baru di github.com, misalnya `belajar-hitung` (Public, tanpa README karena sudah ada).
-2. Di terminal VS Code (Ctrl+`), dari dalam folder proyek:
+    npm install
 
-```bash
-git init
-git add .
-git commit -m "Versi pertama Belajar Hitung"
-git branch -M main
-git remote add origin https://github.com/USERNAME/belajar-hitung.git
-git push -u origin main
-```
+Hanya Vite yang dipasang. Hasilnya folder `node_modules` (jangan di-upload).
 
-Ganti `USERNAME` dengan nama akun GitHub Anda.
+## 4. Migrasi
+Sudah dikerjakan: `js/` menjadi `src/features/` (memakai `import`), `css/style.css` menjadi `src/styles/base.css`. Fitur lama tidak diubah logikanya.
 
-3. Di GitHub buka **Settings → Pages**. Pada **Build and deployment**, pilih **Source: Deploy from a branch**, branch **main**, folder **/ (root)**, lalu **Save**.
-4. Tunggu 1–2 menit. Alamat situs: `https://USERNAME.github.io/belajar-hitung/`
+## 5. Jalankan
 
-## Mengubah dan memperbarui
+    npm run dev
 
-Setelah mengedit file, kirim perubahan dengan:
+Buka alamat yang muncul (biasanya http://localhost:5173). Berhenti: `Ctrl+C`. Jangan buka `index.html` langsung atau lewat Live Server.
 
-```bash
-git add .
-git commit -m "Jelaskan perubahan Anda"
-git push
-```
+## 6. Testing
 
-GitHub Pages akan memperbarui situsnya otomatis.
+    npm run build
+    npm run preview
 
-## Pengaturan traktir kopi
+Cek di browser (F12 → Console tidak boleh ada error merah; Ctrl+Shift+M untuk tampilan HP):
+- Tujuh tab bisa dibuka dan dipakai.
+- Jawaban benar/salah memunculkan animasi dan reaksi maskot.
+- Materi: flashcard, kuis, tombol Tutup.
+- Klik maskot; popup dan salin rekening kopi.
 
-Buka `js/kopi.js`, bagian paling atas (`KOPI`):
+Jika ada error: baca nama file dan nomor baris di pesannya. Jika `vite` tidak dikenali, ulangi `npm install`.
 
-- `nama` dan `rekening`: data rekening yang tampil.
-- `tampilan`: `'keduanya'` (kotak di bawah + tombol melayang dengan popup), `'kotak'` (hanya kotak), atau `'popup'` (hanya tombol melayang).
-- `autoBuka` dan `autoBukaDetik`: popup muncul sendiri satu kali per kunjungan setelah sekian detik. Atur `autoBuka: false` kalau tidak mau.
+## 7. Git
+Pasang Git dari https://git-scm.com, lalu (cukup sekali):
+
+    git config --global user.name "Nama Anda"
+    git config --global user.email "email@contoh.com"
+
+`.gitignore` sudah disediakan.
+
+## 8 dan 9. Upload ke GitHub
+
+### Cara A: repository lama `ArdiLH/TabelPerkalian` (disarankan, riwayat tetap ada)
+Di folder lain (misalnya Documents):
+
+    git clone https://github.com/ArdiLH/TabelPerkalian.git
+
+Di File Explorer: hapus folder `css`, `js`, dan file `index.html` lama di `TabelPerkalian`. Salin seluruh isi folder `belajar` (termasuk `.github` dan `.gitignore`, kecuali `node_modules` dan `dist`) ke sana. Jangan hapus folder `.git`.
+
+**Sebelum push**, di GitHub buka **Settings → Pages → Source**, ganti **Deploy from a branch** menjadi **GitHub Actions**. Wajib, karena Vite perlu di-build dulu.
+
+    cd TabelPerkalian
+    git add -A
+    git commit -m "Migrasi ke Vite dan tambah fitur interaktif"
+    git push
+
+### Cara B: repository baru
+Di github.com klik **+ → New repository**, beri nama, pilih Public, tanpa README. Atur Pages ke **GitHub Actions** seperti di atas. Lalu di folder `belajar`:
+
+    git init
+    git add -A
+    git commit -m "Versi pertama"
+    git branch -M main
+    git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+    git push -u origin main
+
+Saat diminta, login lewat browser. Lihat proses di tab **Actions**; setelah centang hijau, situs aktif (repo lama: https://ardilh.github.io/TabelPerkalian/).
+
+## 10. Menjalankan lagi
+
+    git clone https://github.com/ArdiLH/TabelPerkalian.git
+    cd TabelPerkalian
+    npm install
+    npm run dev
+
+Kalau folder sudah ada: `git pull`, lalu `npm run dev`. Setelah mengubah kode: `git add -A`, `git commit -m "keterangan"`, `git push`.
+
+## Struktur
+
+    index.html            halaman
+    src/main.js           pintu masuk
+    src/features/         fitur lama
+    src/enhance/          effects.js (animasi), mascot.js, materi.js
+    src/styles/           base.css, enhance.css
+    src/assets/maskot.svg
+    .github/workflows/    deploy otomatis
+
+## Mengubah isi
+- Materi, flashcard, kuis: array `MATERI` di `src/enhance/materi.js`.
+- Tips maskot: `TIPS` di `src/enhance/mascot.js`.
+- Tabel hafalan: `src/features/data.js`.
+- Traktir kopi: `KOPI` di `src/features/kopi.js`.
+- Bila `maskot.svg` diganti, sesuaikan nomor path pada `grup(...)` di `mascot.js`.

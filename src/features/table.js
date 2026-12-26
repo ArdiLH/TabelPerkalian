@@ -1,3 +1,4 @@
+import { $ } from './utils.js';
 // Tabel
 const tbl=$('#tbl');
 let h='<tr><th>×</th>';

@@ -1,3 +1,4 @@
+import { $ } from './utils.js';
 // Pecahan langkah demi langkah
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const fr=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;

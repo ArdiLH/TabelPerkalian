@@ -1,3 +1,4 @@
+import { $ } from './utils.js';
 // ===== Pengaturan traktir kopi (ubah di sini) =====
 const KOPI = {
   nama: 'ARDI LUKMANUL HAKIM',

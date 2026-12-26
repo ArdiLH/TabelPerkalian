@@ -6,7 +6,6 @@
 <title>Belajar Hitung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main>
@@ -19,6 +18,7 @@
 <button role="tab" aria-selected="false" data-t="t4">Faktor</button>
 <button role="tab" aria-selected="false" data-t="t5">Hafalan</button>
 <button role="tab" aria-selected="false" data-t="t6">Pecahan</button>
+<button role="tab" aria-selected="false" data-t="t7">Materi</button>
 </nav>
 
 <section id="t1">
@@ -148,6 +148,8 @@
 <p class="note">Kotak "utuh" hanya diisi untuk bilangan campuran. Contoh 1½: utuh 1, atas 1, bawah 2.</p>
 </section>
 
+<section id="t7" hidden></section>
+
 <div class="kotak kwrap" id="kotakKopi">
 <div class="kcup" data-cup></div>
 <div class="kisi">
@@ -173,15 +175,6 @@
 </div>
 </div>
 
-<script src="js/utils.js"></script>
-<script src="js/tabs.js"></script>
-<script src="js/table.js"></script>
-<script src="js/quiz.js"></script>
-<script src="js/calc.js"></script>
-<script src="js/factor.js"></script>
-<script src="js/data.js"></script>
-<script src="js/hafalan.js"></script>
-<script src="js/pecahan.js"></script>
-<script src="js/kopi.js"></script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

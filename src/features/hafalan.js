@@ -1,3 +1,5 @@
+import { $ } from './utils.js';
+import { DECKS } from './data.js';
 // Hafalan: daftar tabel (accordion) + kuis per tabel
 const acc=$('#hlist'),QS=[];
 const norm=s=>String(s).toLowerCase().replace(/[\s%…≈]/g,'').replace(',','.');

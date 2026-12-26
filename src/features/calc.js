@@ -1,3 +1,4 @@
+import { $ } from './utils.js';
 // Hitung langkah demi langkah
 const NM=['satuan','puluhan','ratusan','ribuan','puluhan ribu','ratusan ribu','jutaan','puluhan juta'];
 const dig=n=>String(n).split('').reverse().map(Number);

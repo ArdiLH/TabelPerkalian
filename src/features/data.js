@@ -33,3 +33,5 @@ const DECKS=[
 // Pindahkan sebuah tabel ke "wajib" dengan menambah potongan namanya di daftar ini.
 const WAJIB=['pecahan, desimal','kuadrat 11','pangkat tiga','deret pangkat','bilangan prima','pangkat 2 (2ⁿ)','akar kuadrat dan','operasi pecahan'];
 DECKS.forEach(d=>d.lv=WAJIB.some(k=>d.nama.includes(k))?'wajib':'penting');
+
+export { DECKS };

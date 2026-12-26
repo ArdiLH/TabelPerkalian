@@ -1,3 +1,4 @@
+import { $ } from './utils.js';
 // Tab
 const tabs=[...document.querySelectorAll('nav button')];
 tabs.forEach(b=>b.onclick=()=>{

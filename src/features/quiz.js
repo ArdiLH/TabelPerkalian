@@ -1,3 +1,4 @@
+import { $, rnd } from './utils.js';
 // Latihan
 const sel=$('#sel');
 sel.innerHTML='<option value="0">Semua (1–10)</option>'+Array.from({length:10},(_,i)=>`<option value="${i+1}">Tabel ${i+1}</option>`).join('');

@@ -1,0 +1,40 @@
+/* Glassmorphism */
+body::before,body::after{content:"";position:fixed;z-index:-1;width:45vmax;height:45vmax;border-radius:50%;filter:blur(70px);opacity:.3;pointer-events:none}
+body::before{background:var(--hi);top:-15vmax;left:-10vmax}
+body::after{background:var(--ok);bottom:-15vmax;right:-10vmax}
+section,nav,.acc,.kotak{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+main{padding-bottom:170px}
+.btn,nav button{transition:translate .15s ease-out}
+
+/* Kartu materi: sticky dan bertumpuk */
+.kartu{position:sticky;top:calc(12px + var(--i) * 18px);min-height:230px;margin-bottom:40px;padding:18px;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:0 -6px 18px #0002}
+.kartu h2{margin:0 0 6px}
+
+/* Popup */
+.pop-materi{width:min(420px,92vw);border:2px solid var(--ink);border-radius:16px;padding:18px;background:var(--card);color:var(--ink);text-align:center;overflow:visible}
+.pop-materi::backdrop{background:#0a141e99;backdrop-filter:blur(6px)}
+.pop-materi .row{justify-content:center;margin:12px 0 0}
+.pop-materi[open]{animation:muncul .25s ease}
+.flip{width:100%;min-height:150px;font:800 1.7rem 'Lexend',sans-serif;border:2px dashed var(--ink);border-radius:14px;background:var(--soft);color:var(--ink);cursor:pointer}
+.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* Maskot */
+.maskot{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;pointer-events:none;text-align:left}
+.mk{pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;width:clamp(78px,15vw,130px)}
+.mk svg{width:100%;height:auto;display:block;overflow:visible;animation:apung 3.5s ease-in-out infinite}
+.balon{max-width:220px;margin:0 0 6px;padding:8px 12px;font-size:.85rem;background:var(--card);border:2px solid var(--ink);border-radius:14px 14px 14px 2px}
+.mata{transform-box:fill-box;transform-origin:center;translate:var(--lihat,0) 0;animation:kedip 4s infinite}
+.tangan{transform-origin:188px 362px}
+.antena{transform-origin:433px 157px;animation:antena 2s ease-in-out infinite}
+.lambai .tangan{animation:lambai 1.6s ease-in-out}
+.lompat svg{animation:lompat .7s}
+.geleng svg{animation:geleng .5s}
+.confetti{position:fixed;z-index:99;pointer-events:none;font-style:normal;font-weight:800}
+@keyframes muncul{from{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}}
+@keyframes apung{50%{transform:translateY(-8px)}}
+@keyframes kedip{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes antena{50%{transform:rotate(6deg)}}
+@keyframes lambai{20%,60%{transform:rotate(125deg)}40%,80%{transform:rotate(95deg)}}
+@keyframes lompat{40%{transform:translateY(-24px) scale(1.04)}}
+@keyframes geleng{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

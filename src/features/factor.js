@@ -1,3 +1,4 @@
+import { $, rnd } from './utils.js';
 // Faktor: habis dibagi, pohon faktor, FPB & KPK
 // Gaya tab ini disisipkan dari sini supaya tidak bergantung pada versi style.css.
 (()=>{
