@@ -29,7 +29,7 @@ const DECKS=[
 {nama:'Tabel: angka Romawi',cols:['Romawi','Nilai'],q:r=>r[0],rows:[['I',1],['V',5],['X',10],['L',50],['C',100],['D',500],['M',1000],['IV',4],['IX',9],['XL',40],['XC',90],['CD',400],['CM',900]]}
 ];
 
-// Kelompok: wajib = paling sering dipakai di soal numerik SKD, penting = mempercepat hitungan.
+// Kelompok: wajib = dasar penting yang paling sering dipakai di berbagai hitungan, penting = mempercepat hitungan.
 // Pindahkan sebuah tabel ke "wajib" dengan menambah potongan namanya di daftar ini.
 const WAJIB=['pecahan, desimal','kuadrat 11','pangkat tiga','deret pangkat','bilangan prima','pangkat 2 (2ⁿ)','akar kuadrat dan','operasi pecahan'];
 DECKS.forEach(d=>d.lv=WAJIB.some(k=>d.nama.includes(k))?'wajib':'penting');

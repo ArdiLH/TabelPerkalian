@@ -1,40 +1,166 @@
-/* Glassmorphism */
-body::before,body::after{content:"";position:fixed;z-index:-1;width:45vmax;height:45vmax;border-radius:50%;filter:blur(70px);opacity:.3;pointer-events:none}
+/* Ambient Glow & Glassmorphism */
+body::before,body::after{content:"";position:fixed;z-index:-1;width:45vmax;height:45vmax;border-radius:50%;filter:blur(80px);opacity:.28;pointer-events:none}
 body::before{background:var(--hi);top:-15vmax;left:-10vmax}
-body::after{background:var(--ok);bottom:-15vmax;right:-10vmax}
-section,nav,.acc,.kotak{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-main{padding-bottom:170px}
-.btn,nav button{transition:translate .15s ease-out}
+body::after{background:var(--cyan);bottom:-15vmax;right:-10vmax}
+.panel,.acc,.kotak,.hero{
+  background:color-mix(in srgb,var(--card) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
 
-/* Kartu materi: sticky dan bertumpuk */
-.kartu{position:sticky;top:calc(12px + var(--i) * 18px);min-height:230px;margin-bottom:40px;padding:18px;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:0 -6px 18px #0002}
-.kartu h2{margin:0 0 6px}
+/* ===== Hero Landing Page ===== */
+.hero{
+  display:grid;grid-template-columns:1fr;gap:24px;align-items:center;
+  border:2px solid var(--ink);border-radius:26px;padding:24px;margin-bottom:24px;
+  box-shadow:0 8px 0 color-mix(in srgb,var(--ink) 12%,transparent);
+  position:relative;overflow:hidden;
+}
+@media (min-width:880px){
+  .hero{grid-template-columns:1.18fr .92fr;padding:34px 38px;gap:32px}
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--soft);border:2px solid var(--line);color:var(--ink);
+  font-weight:700;font-size:.86rem;padding:6px 14px;border-radius:999px;margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:800;line-height:1.14;
+  margin:0 0 12px;letter-spacing:-.03em;
+}
+.hero h1 mark{background:var(--hi);color:var(--hiInk);padding:0 .24em;border-radius:8px}
+.sub{color:var(--mut);font-size:clamp(.98rem,1.4vw,1.1rem);margin:0 0 20px;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.86rem;font-weight:600;color:var(--mut)}
 
-/* Popup */
-.pop-materi{width:min(420px,92vw);border:2px solid var(--ink);border-radius:16px;padding:18px;background:var(--card);color:var(--ink);text-align:center;overflow:visible}
-.pop-materi::backdrop{background:#0a141e99;backdrop-filter:blur(6px)}
-.pop-materi .row{justify-content:center;margin:12px 0 0}
-.pop-materi[open]{animation:muncul .25s ease}
-.flip{width:100%;min-height:150px;font:800 1.7rem 'Lexend',sans-serif;border:2px dashed var(--ink);border-radius:14px;background:var(--soft);color:var(--ink);cursor:pointer}
-.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Hero 3D Mascot Stage */
+.hero-stage{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:290px;padding:18px 12px;border-radius:22px;
+  background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--cyan) 22%,transparent),color-mix(in srgb,var(--brand) 8%,transparent) 70%,transparent);
+}
+.hero-mascot{
+  border:0;background:none;padding:0;cursor:pointer;
+  width:clamp(200px,28vw,310px);perspective:900px;
+  transition:transform .22s ease;
+}
+.hero-mascot:hover{transform:scale(1.04) translateY(-4px)}
+.hero-mascot svg{width:100%;height:auto;display:block;overflow:visible;animation:apung 3.8s ease-in-out infinite}
+.hero-bubble{
+  max-width:300px;text-align:center;margin-bottom:6px;padding:10px 16px;
+  font-size:.92rem;font-weight:600;background:var(--card);
+  border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 14%,transparent);
+}
+.hero-hint{font-size:.78rem;color:var(--mut);font-weight:600;margin-top:4px}
 
-/* Maskot */
-.maskot{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;pointer-events:none;text-align:left}
-.mk{pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;width:clamp(78px,15vw,130px)}
+.float-sym{
+  position:absolute;font-weight:800;font-size:1rem;padding:6px 12px;border-radius:12px;
+  background:var(--card);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);
+  pointer-events:none;user-select:none;
+}
+.float-sym.s1{top:16px;left:16px;background:var(--hi);color:var(--hiInk);animation:apung 3.2s ease-in-out infinite}
+.float-sym.s2{top:26px;right:18px;background:var(--cyan);color:#101d42;animation:apung 3.6s .4s ease-in-out infinite}
+.float-sym.s3{bottom:44px;left:12px;font-size:.82rem;animation:apung 4s .8s ease-in-out infinite}
+.float-sym.s4{bottom:52px;right:16px;background:var(--soft);animation:apung 3.4s .2s ease-in-out infinite}
+@media (max-width:520px){
+  .hero{padding:18px}
+  .hero-stage{min-height:240px}
+  .float-sym{font-size:.85rem;padding:4px 9px}
+}
+
+/* ===== Flashcard & Kuis Grid + Arena ===== */
+.materi-grid{
+  display:grid;grid-template-columns:1fr;gap:16px;
+}
+@media (min-width:680px){.materi-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1020px){.materi-grid{grid-template-columns:repeat(3,1fr)}}
+
+.materi-card{
+  display:flex;flex-direction:column;gap:8px;padding:20px;
+  background:var(--bg);border:2px solid var(--ink);border-radius:18px;
+  box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 12%,transparent);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.materi-card:hover{transform:translateY(-3px);box-shadow:0 7px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.materi-ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.5rem;background:var(--soft);border:2px solid var(--line);
+}
+.materi-card h3{margin:2px 0 0;font-size:1.15rem;font-weight:800}
+.materi-card p{margin:0 0 10px;color:var(--mut);font-size:.92rem;line-height:1.45}
+
+.arena-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:2px dashed var(--line);
+}
+.arena-title{font-size:1.15rem}
+.arena-badges{display:flex;gap:14px;font-size:.92rem;color:var(--mut)}
+.arena-badges b{color:var(--ink)}
+.arena-body{max-width:680px;margin:0 auto;padding:8px 0}
+
+.fc-card{
+  background:var(--soft);border:2px solid var(--ink);border-radius:20px;
+  padding:28px 20px;text-align:center;margin-bottom:18px;
+  box-shadow:0 6px 0 color-mix(in srgb,var(--ink) 14%,transparent);
+  min-height:200px;display:grid;place-items:center;
+}
+.fc-face{width:100%}
+.fc-tag{
+  display:inline-block;font-size:.78rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.06em;padding:4px 12px;border-radius:999px;
+  background:var(--card);border:2px solid var(--line);margin-bottom:10px;
+}
+.fc-tag.ok{background:var(--hi);color:var(--hiInk);border-color:var(--ink)}
+.fc-q{font-size:clamp(1.7rem,4.5vw,2.7rem);font-weight:800;margin:6px 0}
+.fc-sub{display:block;font-size:.86rem;color:var(--mut);margin-top:6px}
+.fc-exp{margin:8px auto 0;max-width:46ch;color:var(--mut);font-size:.96rem}
+
+.prog-wrap{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--brand),var(--cyan));transition:width .25s ease}
+
+.pilihan{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:540px){.pilihan{grid-template-columns:1fr 1fr}}
+.opsi-btn{
+  display:flex;align-items:center;gap:12px;justify-content:flex-start;
+  padding:14px 16px;font-size:1.12rem;text-align:left;
+}
+.opsi-num{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;
+  background:var(--soft);border:1.5px solid var(--line);font-size:.85rem;font-weight:800;
+}
+.opsi-btn.opsi-ok{background:var(--ok)!important;color:#fff!important;border-color:var(--ink)}
+.opsi-btn.opsi-no{background:var(--bad)!important;color:#fff!important;border-color:var(--ink)}
+
+.quiz-done{text-align:center;max-width:580px;margin:0 auto;padding:14px 0}
+.done-score{
+  width:110px;height:110px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.9rem;font-weight:800;background:var(--hi);color:var(--hiInk);
+  border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);
+}
+.review-box{
+  text-align:left;background:var(--soft);border:2px solid var(--line);
+  border-radius:14px;padding:14px 18px;margin-top:14px;
+}
+.review-box ul{margin:8px 0 0;padding-left:18px}
+.review-box li{margin-bottom:6px}
+
+/* ===== Floating Helper Mascot (Bottom-Left) ===== */
+.maskot{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;pointer-events:none;text-align:left}
+.mk{pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;width:clamp(74px,11vw,112px)}
 .mk svg{width:100%;height:auto;display:block;overflow:visible;animation:apung 3.5s ease-in-out infinite}
-.balon{max-width:220px;margin:0 0 6px;padding:8px 12px;font-size:.85rem;background:var(--card);border:2px solid var(--ink);border-radius:14px 14px 14px 2px}
-.mata{transform-box:fill-box;transform-origin:center;translate:var(--lihat,0) 0;animation:kedip 4s infinite}
-.tangan{transform-origin:188px 362px}
-.antena{transform-origin:433px 157px;animation:antena 2s ease-in-out infinite}
-.lambai .tangan{animation:lambai 1.6s ease-in-out}
-.lompat svg{animation:lompat .7s}
-.geleng svg{animation:geleng .5s}
+.balon{max-width:230px;margin:0 0 6px;padding:8px 12px;font-size:.84rem;font-weight:600;background:var(--card);border:2px solid var(--ink);border-radius:14px 14px 14px 2px;box-shadow:0 4px 10px #0002}
+
+/* ===== Mascot SVG Part Animations ===== */
+.mata{transform-box:fill-box;transform-origin:center;translate:var(--lihat,0) 0;animation:kedip 4.2s infinite}
+.tangan{transform-box:fill-box;transform-origin:85% 20%}
+.antena{transform-box:fill-box;transform-origin:20% 90%;animation:antena 2.2s ease-in-out infinite}
+.lambai .tangan{animation:lambai 1.5s ease-in-out}
+.lompat svg{animation:lompat .65s}
+.geleng svg{animation:geleng .48s}
 .confetti{position:fixed;z-index:99;pointer-events:none;font-style:normal;font-weight:800}
-@keyframes muncul{from{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}}
+
 @keyframes apung{50%{transform:translateY(-8px)}}
 @keyframes kedip{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes antena{50%{transform:rotate(6deg)}}
-@keyframes lambai{20%,60%{transform:rotate(125deg)}40%,80%{transform:rotate(95deg)}}
-@keyframes lompat{40%{transform:translateY(-24px) scale(1.04)}}
+@keyframes antena{50%{transform:rotate(7deg)}}
+@keyframes lambai{20%,60%{transform:rotate(28deg)}40%,80%{transform:rotate(-12deg)}}
+@keyframes lompat{40%{transform:translateY(-22px) scale(1.05)}}
 @keyframes geleng{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
